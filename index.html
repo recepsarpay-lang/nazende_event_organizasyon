@@ -19,12 +19,11 @@
 <div class="max-w-7xl mx-auto">
     
     <div class="flex items-center gap-5 mb-8 bg-white p-5 rounded-3xl shadow-sm">
-        <div class="w-20 h-20 flex items-center justify-center bg-transparent shrink-0">
-            <img src="NazendeLogo.jpg" 
+        <div class="w-20 h-20 flex items-center justify-center shrink-0 bg-black rounded-full overflow-hidden shadow-md">
+            <img src="nazende_logo.webp" 
                  alt="Nazende Event Logo" 
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                 class="w-full h-full object-contain drop-shadow-md">
-            <div class="hidden w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 to-yellow-600 text-white font-bold text-center items-center justify-center shadow-md">N</div>
+                 onerror="this.onerror=null; this.src='IMG-20250816-WA0000.jpg';"
+                 class="w-full h-full object-cover">
         </div>
         <div>
             <h1 class="text-3xl font-bold text-gray-800 tracking-tight">Nazende CRM</h1>
@@ -40,12 +39,6 @@
             <div class="space-y-8">
                 <div>
                     <h3 class="text-lg font-medium text-gray-700 mb-4 border-l-4 border-blue-600 pl-2">Müşteri Bilgileri</h3>
-                    
-                    <div class="mb-5">
-                        <label class="form-label block mb-1">Kayıt Tarihi <span class="text-red-500">*</span></label>
-                        <input id="kayit_tarihi" type="date" class="w-full px-4 py-3 border border-gray-300 rounded-2xl bg-white shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
-                    </div>
-
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div><label class="form-label block mb-1">Ad Soyad <span class="text-red-500">*</span></label>
                             <input id="ad" class="w-full px-4 py-3 border border-gray-300 rounded-2xl"></div>
@@ -86,6 +79,12 @@
                         <div><label class="form-label block mb-1">Saat</label>
                             <input id="tarih_saat" type="time" class="w-full px-4 py-3 border border-gray-300 rounded-2xl"></div>
                     </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+                        <div><label class="form-label block mb-1">Bindallı Kodu</label>
+                            <input id="bindalli_kodu" placeholder="Örn: B-102" class="w-full px-4 py-3 border border-gray-300 rounded-2xl"></div>
+                        <div><label class="form-label block mb-1">Elbise Kodu</label>
+                            <input id="elbise_kodu" placeholder="Örn: E-205" class="w-full px-4 py-3 border border-gray-300 rounded-2xl"></div>
+                    </div>
                 </div>
 
                 <div>
@@ -96,13 +95,13 @@
                                 <tr class="text-gray-600 border-b">
                                     <th class="p-2 bg-none text-left font-semibold text-gray-700 w-10">Seç</th>
                                     <th class="p-2 bg-none text-left font-semibold text-gray-700">Hizmet Adı</th>
-                                    <th class="p-2 bg-none text-left font-semibold text-gray-700">Özelliği (Kod)</th>
+                                    <th class="p-2 bg-none text-left font-semibold text-gray-700">Özelliği</th>
                                     <th class="p-2 bg-none text-left font-semibold text-gray-700 w-24">Fiyatı</th>
                                     <th class="p-2 bg-none text-left font-semibold text-gray-700 w-24">Tutarı</th>
                                 </tr>
                             </thead>
                             <tbody id="hizmetler_tbody" class="divide-y divide-gray-200">
-                            </tbody>
+                                </tbody>
                         </table>
                     </div>
                 </div>
@@ -130,20 +129,20 @@
         <div class="card bg-white rounded-3xl p-6 select-none">
             <div class="flex justify-between items-center mb-6">
                 <h2 class="text-2xl font-semibold">Müşteri Listesi</h2>
-                <input id="search" oninput="listele()" placeholder="İsim, tür veya elbise/bindallı kodu ara..."
-                       class="w-80 px-5 py-3 border border-gray-300 rounded-2xl text-sm">
+                <input id="search" oninput="listele()" placeholder="Ad veya kod ara..."
+                       class="w-72 px-5 py-3 border border-gray-300 rounded-2xl">
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full text-sm">
+                <table class="w-full table-fixed min-w-[600px]">
                     <thead>
                         <tr class="text-white">
-                            <th class="p-3 text-left rounded-tl-xl w-10"><input type="checkbox" onclick="toggleAll(this)"></th>
-                            <th onclick="sirala('ad')" class="p-3 text-left">Müşteri Adı Soyadı</th>
-                            <th onclick="sirala('tarih')" class="p-3 text-left">Organizasyon Tarihi</th>
-                            <th onclick="sirala('kalan')" class="p-3 text-right">Kalan Miktar</th>
-                            <th class="p-3 text-left">Bindallı Kodu</th>
-                            <th class="p-3 text-left rounded-tr-xl">Elbise Kodu</th>
+                            <th class="p-4 text-left w-12 rounded-tl-xl"><input type="checkbox" onclick="toggleAll(this)"></th>
+                            <th onclick="sirala('ad')" class="p-4 text-left w-1/4">Ad Soyad</th>
+                            <th onclick="sirala('tarih')" class="p-4 text-left w-1/4">Tarih</th>
+                            <th onclick="sirala('kalan')" class="p-4 text-right w-16">Kalan</th>
+                            <th onclick="sirala('bindalli_kodu')" class="p-4 text-center w-20">Bin. Kod</th>
+                            <th onclick="sirala('elbise_kodu')" class="p-4 text-center w-20 rounded-tr-xl">Elb. Kod</th>
                         </tr>
                     </thead>
                     <tbody id="liste"></tbody>
@@ -154,484 +153,4 @@
                 <button onclick="seciliGetir()" class="flex-1 min-w-[100px] bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-2xl font-medium">✏️ Düzenle</button>
                 <button onclick="seciliGoster()" class="flex-1 min-w-[100px] bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-2xl font-medium">👁️ Göster</button>
                 <button onclick="seciliSozlesme()" class="flex-1 min-w-[100px] bg-purple-600 hover:bg-purple-700 text-white py-3.5 rounded-2xl font-medium">📄 Sözleşme</button>
-                <button onclick="seciliSil()" class="flex-1 min-w-[100px] bg-red-600 hover:bg-red-700 text-white py-3.5 rounded-2xl font-medium">🗑️ Sil</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="detayModal" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 p-4">
-    <div class="modal bg-white rounded-3xl max-w-2xl w-full overflow-hidden max-h-[calc(100vh-2rem)] flex flex-col shadow-2xl">
-        <div class="bg-gradient-to-r from-blue-700 to-indigo-600 text-white p-6 flex justify-between items-center shrink-0">
-            <h2 class="text-2xl font-semibold" id="modal_ad">Müşteri Detayı</h2>
-            <button onclick="kapatModal()" class="text-4xl leading-none hover:text-gray-200 transition-colors">&times;</button>
-        </div>
-        <div class="p-8 overflow-y-auto flex-1" id="modal_content"></div>
-        <div class="p-6 border-t bg-gray-50 text-right shrink-0">
-            <button onclick="kapatModal()" class="px-10 py-3 bg-gray-700 hover:bg-gray-800 text-white rounded-2xl font-medium transition-colors">Kapat</button>
-        </div>
-    </div>
-</div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, updateDoc }
-    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const app = initializeApp({
-    apiKey: "AIzaSyAcvMYlvAPfL3ERRHNy4SqT9RwI8oVD0ZQ",
-    authDomain: "nazende.firebaseapp.com",
-    projectId: "nazende"
-});
-
-const db  = getFirestore(app);
-const el  = id => document.getElementById(id);
-
-let data      = [];
-let secDocID  = null;
-let sortField = "tarih";
-let sortAsc   = true;
-
-const varsayilanHizmetler = [
-    "Gelin Bindallısı", "2. Bindallı", "Giriş Elbisesi", "Gelin Tefi/Yelpaze", 
-    "Yüz Örtüsü ve El Gülleri", "Kına Tepsisi ve Sepeti", "Gelin Testisi", 
-    "Hediyelik Kına", "Nedime Bindallısı", "Nedime Tacı", 
-    "Nedime Mumu", "Zilli Tef", "Kına Tahtı ve Karşılama Panosu", 
-    "Dans Grubu", "Palyaço"
-];
-
-function hizmetleriYükle() {
-    let html = '';
-    varsayilanHizmetler.forEach((hizmet, index) => {
-        const slug = `hz_${index}`;
-        html += `
-        <tr class="hover:bg-gray-100 transition-colors">
-            <td class="p-2"><input type="checkbox" id="${slug}_chk" class="hizmet-chk w-4 h-4 accent-blue-600"></td>
-            <td class="p-2 font-medium text-gray-700">${hizmet}</td>
-            <td class="p-2"><input id="${slug}_ozellik" placeholder="..." class="w-full px-2 py-1 border rounded-lg text-sm"></td>
-            <td class="p-2"><input type="number" id="${slug}_fiyat" placeholder="0" class="hizmet-fiyat w-full px-2 py-1 border rounded-lg text-sm"></td>
-            <td class="p-2"><input type="number" id="${slug}_tutar" placeholder="0" class="hizmet-tutar w-full px-2 py-1 border rounded-lg text-sm"></td>
-        </tr>`;
-    });
-    el('hizmetler_tbody').innerHTML = html;
-
-    varsayilanHizmetler.forEach((_, index) => {
-        const slug = `hz_${index}`;
-        el(`${slug}_fiyat`).oninput = (e) => {
-            if(!el(`${slug}_tutar`).value || el(`${slug}_tutar`).value == 0 || el(`${slug}_tutar`).value == e.target.value / 2) {
-                el(`${slug}_tutar`).value = e.target.value;
-            }
-            if(el(`${slug}_fiyat`).value > 0) el(`${slug}_chk`).checked = true;
-            ucretHesapla();
-        };
-        el(`${slug}_tutar`).oninput = () => {
-            if(el(`${slug}_tutar`).value > 0) el(`${slug}_chk`).checked = true;
-            ucretHesapla();
-        };
-        el(`${slug}_chk`).onchange = () => ucretHesapla();
-    });
-}
-
-function ucretHesapla() {
-    let toplam = 0;
-    varsayilanHizmetler.forEach((_, index) => {
-        const slug = `hz_${index}`;
-        if (el(`${slug}_chk`).checked) {
-            const tutar = parseFloat(el(`${slug}_tutar`).value) || parseFloat(el(`${slug}_fiyat`).value) || 0;
-            toplam += tutar;
-        }
-    });
-    el('fiyat').value = Math.round(toplam);
-    const kapora = parseFloat(el('kapora').value) || 0;
-    el('kalan').value = Math.round(toplam - kapora);
-}
-
-el('kapora').oninput = () => ucretHesapla();
-
-function parseLocalDate(tarihStr) {
-    if (!tarihStr) return null;
-    const [datePart, timePart] = tarihStr.trim().split(' ');
-    const iso = datePart + 'T' + (timePart || '00:00') + ':00';
-    return new Date(iso);
-}
-
-function googleTakvimeEkle(m) {
-    if (!m.tarih) return;
-    const start = parseLocalDate(m.tarih);
-    if (!start || isNaN(start)) return;
-    const end = new Date(start.getTime() + 120 * 60 * 1000);
-
-    const fmt = d => d.getFullYear().toString()
-        + String(d.getMonth()+1).padStart(2,'0')
-        + String(d.getDate()).padStart(2,'0')
-        + 'T'
-        + String(d.getHours()).padStart(2,'0')
-        + String(d.getMinutes()).padStart(2,'0')
-        + '00';
-
-    const title = encodeURIComponent(`[${m.org_turu || 'Organizasyon'}] ${m.ad || ''}`);
-    const hzSatirlar = (m.hizmetler || []).map(h => `• ${h.ad} ${h.ozellik ? '['+h.ozellik+']' : ''} -> Tutar: ${h.tutar}₺`);
-
-    const aciklama = [
-        `📋 MÜŞTERİ & ORGANİZASYON BİLGİLERİ`,
-        `Müşteri  : ${m.ad || '-'} (TC: ${m.tc || '-'})`,
-        `Telefon  : ${m.tel || '-'}${m.tel2 ? ' / ' + m.tel2 : ''}`,
-        `Tür      : ${m.org_turu || '-'}`,
-        `Mekan    : ${m.mekan || '-'}`,
-        m.adres ? `Adres    : ${m.adres}` : null,
-        ``,
-        `💰 ÜCRET DETAYLARI`,
-        `Toplam   : ${m.fiyat || 0} ₺`,
-        `Kapora   : ${m.kapora || 0} ₺`,
-        `Kalan    : ${m.kalan || 0} ₺`,
-        hzSatirlar.length ? `\n📦 ALINAN HİZMETLER` : null,
-        ...hzSatirlar
-    ].filter(s => s !== null).join('\n');
-
-    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE`
-              + `&text=${title}`
-              + `&dates=${fmt(start)}/${fmt(end)}`
-              + `&details=${encodeURIComponent(aciklama)}`;
-
-    window.open(url, '_blank');
-}
-
-function topla() {
-    const secilenHizmetler = [];
-    varsayilanHizmetler.forEach((hizmetAd, index) => {
-        const slug = `hz_${index}`;
-        if (el(`${slug}_chk`).checked) {
-            secilenHizmetler.push({
-                ad: hizmetAd,
-                ozellik: el(`${slug}_ozellik`).value.trim(),
-                fiyat: parseFloat(el(`${slug}_fiyat`).value) || 0,
-                tutar: parseFloat(el(`${slug}_tutar`).value) || 0
-            });
-        }
-    });
-
-    return {
-        kayit_tarihi: el('kayit_tarihi').value,
-        ad:           el('ad').value.trim(),
-        tc:           el('tc').value.trim(),
-        tel:          el('tel').value.trim(),
-        tel2:         el('tel2').value.trim(),
-        adres:        el('adres').value.trim(),
-        org_turu:     el('org_turu').value,
-        mekan:        el('mekan').value.trim(),
-        tarih:        el('tarih_date').value + ' ' + (el('tarih_saat').value || '00:00'),
-        hizmetler:    secilenHizmetler,
-        fiyat:        parseFloat(el('fiyat').value)  || 0,
-        kapora:       parseFloat(el('kapora').value) || 0,
-        kalan:        parseFloat(el('kalan').value)  || 0,
-        timestamp:    new Date().toISOString()
-    };
-}
-
-window.kaydet = async () => {
-    if (!el('kayit_tarihi').value || !el('ad').value.trim() || !el('tel').value.trim() || !el('org_turu').value || !el('tarih_date').value)
-        return alert('Kayıt Tarihi, Ad Soyad, Telefon 1, Tür ve Tarih alanları zorunludur!');
-
-    const m = topla();
-    await addDoc(collection(db, 'musteriler'), m);
-    alert('✅ Kayıt eklendi! Google Takvim açılıyor...');
-    googleTakvimeEkle(m);
-    await listele();
-    temizle();
-};
-
-window.guncelle = async () => {
-    if (!secDocID) return alert('Lütfen önce listeden bir kayıt seçip "Düzenle" butonuna basın!');
-    if (!el('kayit_tarihi').value || !el('ad').value.trim() || !el('tel').value.trim() || !el('org_turu').value)
-        return alert('Kayıt Tarihi, Ad Soyad, Telefon 1 ve Tür alanları zorunludur!');
-
-    const m = topla();
-    await updateDoc(doc(db, 'musteriler', secDocID), m);
-    alert('✅ Kayıt güncellendi!');
-    await listele();
-    temizle();
-};
-
-window.listele = async () => {
-    const snap = await getDocs(collection(db, 'musteriler'));
-    data = snap.docs.map(d => ({ ...d.data(), _id: d.id }));
-
-    const term = el('search').value.toLowerCase().trim();
-    
-    let filtered = data.filter(m => {
-        if (!term) return true;
-        
-        const adEslesiyor = m.ad?.toLowerCase().includes(term);
-        const turEslesiyor = m.org_turu?.toLowerCase().includes(term);
-        
-        const kodEslesiyor = (m.hizmetler || []).some(h => 
-            (h.ad === 'Gelin Bindallısı' || h.ad === '2. Bindallı' || h.ad === 'Giriş Elbisesi') &&
-            h.ozellik?.toLowerCase().includes(term)
-        );
-
-        return adEslesiyor || turEslesiyor || kodEslesiyor;
-    });
-
-    filtered.sort((a, b) => {
-        if (sortField === 'tarih') {
-            return (parseLocalDate(a.tarih) || 0) - (parseLocalDate(b.tarih) || 0) * (sortAsc ? 1 : -1);
-        }
-        if (sortField === 'kalan') {
-            return sortAsc ? (a.kalan||0) - (b.kalan||0) : (b.kalan||0) - (a.kalan||0);
-        }
-        return sortAsc 
-            ? String(a[sortField]||'').localeCompare(String(b[sortField]||''), 'tr')
-            : String(b[sortField]||'').localeCompare(String(a[sortField]||''), 'tr');
-    });
-
-    const now = new Date();
-    let html = '';
-    filtered.forEach(m => {
-        const past = parseLocalDate(m.tarih) < now ? 'bg-gray-100 text-gray-500' : '';
-        
-        const bindalliHizmetleri = (m.hizmetler || []).filter(h => h.ad === 'Gelin Bindallısı' || h.ad === '2. Bindallı');
-        const bindalliKodu = bindalliHizmetleri.map(h => h.ozellik).filter(o => o).join(', ') || '-';
-        
-        const elbiseHizmeti = (m.hizmetler || []).find(h => h.ad === 'Giriş Elbisesi');
-        const elbiseKodu = elbiseHizmeti?.ozellik || '-';
-
-        html += `<tr class="${past} border-b hover:bg-blue-50 transition-colors cursor-pointer" onclick="document.querySelector('.sec[value=\\'${m._id}\\']').click(); event.stopPropagation();">
-            <td class="p-3" onclick="event.stopPropagation();"><input type="checkbox" class="sec w-5 h-5" value="${m._id}"></td>
-            <td class="p-3 font-medium">${m.ad || ''}</td>
-            <td class="p-3">${m.tarih || ''}</td>
-            <td class="p-3 text-right font-semibold text-red-600">${m.kalan || 0} ₺</td>
-            <td class="p-3 text-gray-600">${bindalliKodu}</td>
-            <td class="p-3 text-gray-600">${elbiseKodu}</td>
-        </tr>`;
-    });
-    el('liste').innerHTML = html || '<tr><td colspan="6" class="p-8 text-center text-gray-400">Kayıt bulunamadı.</td></tr>';
-};
-
-window.seciliGoster = () => {
-    const checked = document.querySelectorAll('.sec:checked');
-    if (checked.length !== 1) return alert('Lütfen tek bir kayıt seçin!');
-    const m = data.find(x => x._id === checked[0].value);
-    if (!m) return;
-
-    el('modal_ad').textContent = m.ad || 'Müşteri Detayı';
-
-    let hzHtml = (m.hizmetler || []).map(h => `
-        <div class="flex justify-between border-b py-2 text-sm">
-            <span class="font-medium text-gray-700">• ${h.ad} <span class="text-xs text-gray-400">${h.ozellik ? '('+h.ozellik+')':''}</span></span>
-            <span class="text-gray-600">${h.tutar || h.fiyat || 0} ₺</span>
-        </div>
-     `).join('');
-
-    let html = `
-        <div class="grid grid-cols-2 gap-x-8 gap-y-4">
-            <div><p class="text-gray-400 text-xs uppercase font-bold tracking-wider">Kayıt Tarihi</p><p class="font-semibold text-base text-gray-800">${m.kayit_tarihi || '-'}</p></div>
-            <div><p class="text-gray-400 text-xs uppercase font-bold tracking-wider">T.C. Kimlik No</p><p class="font-medium text-gray-800">${m.tc || '-'}</p></div>
-            <div><p class="text-gray-400 text-xs uppercase font-bold tracking-wider">Ad Soyad</p><p class="font-semibold text-lg text-gray-800">${m.ad || '-'}</p></div>
-            <div><p class="text-gray-400 text-xs uppercase font-bold tracking-wider">Telefon 1</p><p class="font-medium text-gray-800">${m.tel || '-'}</p></div>
-            <div><p class="text-gray-400 text-xs uppercase font-bold tracking-wider">Telefon 2</p><p class="font-medium text-gray-800">${m.tel2 || '-'}</p></div>
-            <div><p class="text-gray-400 text-xs uppercase font-bold tracking-wider">Organizasyon Türü</p><p class="font-semibold text-blue-700">${m.org_turu || '-'}</p></div>
-            <div><p class="text-gray-400 text-xs uppercase font-bold tracking-wider">Tarih & Saat</p><p class="font-medium text-gray-800">${m.tarih || '-'}</p></div>
-            <div class="col-span-2"><p class="text-gray-400 text-xs uppercase font-bold tracking-wider">Mekan</p><p class="font-medium text-gray-800">${m.mekan || '-'}</p></div>
-            <div class="col-span-2"><p class="text-gray-400 text-xs uppercase font-bold tracking-wider">Adres</p><p class="font-medium text-gray-700 text-sm">${m.adres || '-'}</p></div>
-        </div>
-        <hr class="my-6">
-        <h3 class="font-semibold text-base mb-3 text-gray-700">📦 Alınan Hizmetler</h3>
-        <div class="space-y-1 max-h-48 overflow-y-auto bg-gray-50 p-3 rounded-xl border">${hzHtml || '<p class="text-gray-400 text-sm">Hizmet seçilmemiş.</p>'}</div>
-        <hr class="my-6">
-        <div class="grid grid-cols-3 gap-4 bg-blue-50 p-4 rounded-2xl text-center">
-            <div><p class="text-gray-500 text-xs">Toplam</p><p class="text-xl font-bold text-blue-700">${m.fiyat || 0} ₺</p></div>
-            <div><p class="text-gray-500 text-xs">Kapora</p><p class="text-xl font-bold text-amber-600">${m.kapora || 0} ₺</p></div>
-            <div><p class="text-gray-500 text-xs">Kalan</p><p class="text-xl font-bold text-red-600">${m.kalan || 0} ₺</p></div>
-        </div>`;
-
-    el('modal_content').innerHTML = html;
-    el('detayModal').classList.remove('hidden');
-};
-
-window.kapatModal = () => el('detayModal').classList.add('hidden');
-
-window.seciliSozlesme = () => {
-    const checked = document.querySelectorAll('.sec:checked');
-    if (checked.length !== 1) return alert('Lütfen tek bir sözleşme seçin!');
-    const m = data.find(x => x._id === checked[0].value);
-    if (!m) return;
-
-    const kt = m.kayit_tarihi ? m.kayit_tarihi.split('-').reverse().join('.') : '-';
-    const hzSatirlar = (m.hizmetler || []).map(h => `<tr><td style="padding:7px;border-bottom:1px solid #ddd;font-weight:bold;">• ${h.ad}</td><td style="padding:7px;border-bottom:1px solid #ddd;color:#444;">${h.ozellik || ''}</td><td style="padding:7px;border-bottom:1px solid #ddd;text-align:right;">${h.tutar || h.fiyat || 0} ₺</td></tr>`).join('');
-
-    const content = `
-        <div style="max-width:850px;margin:10px auto;padding:30px;border:1px solid #333;font-family:'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.5;color:#111;position:relative;">
-            
-            <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:3px double #222;padding-bottom:15px;margin-bottom:20px;">
-                <div style="display:flex;align-items:center;gap:15px;">
-                    <img src="NazendeLogo.jpg" style="height:75px;object-contain;filter:drop-shadow(2px 2px 2px rgba(0,0,0,0.1));" onerror="this.style.display='none';">
-                    <div>
-                        <h1 style="font-size:26px;margin:0;font-weight:800;letter-spacing:0.5px;color:#1e40af;">NAZENDE ORGANİZASYON</h1>
-                        <p style="font-size:12px;margin:2px 0 0 0;text-transform:uppercase;color:#b45309;font-weight:600;letter-spacing:1px;">Bindallı & Organizasyon Yönetim Sistemi</p>
-                    </div>
-                </div>
-                <div style="text-align:right;">
-                    <span style="font-size:13px;background:#f3f4f6;padding:6px 12px;border-radius:8px;font-weight:600;border:1px solid #e5e7eb;">Sözleşme Tarihi: ${kt}</span>
-                </div>
-            </div>
-
-            <h3 style="text-align:center;font-size:16px;margin:0 0 15px 0;text-transform:uppercase;letter-spacing:1px;background:#1e40af;color:#fff;padding:6px;border-radius:6px;">Müşteri ve Organizasyon Bilgileri</h3>
-            <table style="width:100%;margin-bottom:20px;font-size:13px;border-collapse:collapse;">
-                <tr><td style="width:130px;padding:5px 0;font-weight:bold;color:#4b5563;">Müşteri Adı:</td><td style="font-weight:600;font-size:14px;">${m.ad || '-'}</td><td style="width:110px;padding:5px 0;font-weight:bold;color:#4b5563;">T.C. Kimlik:</td><td>${m.tc || '-'}</td></tr>
-                <tr><td style="padding:5px 0;font-weight:bold;color:#4b5563;">Telefon 1:</td><td>${m.tel || '-'}</td><td style="padding:5px 0;font-weight:bold;color:#4b5563;">Telefon 2:</td><td>${m.tel2 || '-'}</td></tr>
-                <tr><td style="padding:5px 0;font-weight:bold;color:#4b5563;">Etkinlik Türü:</td><td style="color:#1e40af;font-weight:bold;">${m.org_turu || '-'}</td><td style="padding:5px 0;font-weight:bold;color:#4b5563;">Tarih & Saat:</td><td style="font-weight:600;">${m.tarih || '-'}</td></tr>
-                <tr><td style="padding:5px 0;font-weight:bold;color:#4b5563;">Mekan / Yer:</td><td colspan="3">${m.mekan || '-'}</td></tr>
-                ${m.adres ? `<tr><td style="padding:5px 0;font-weight:bold;color:#4b5563;">Açık Adres:</td><td colspan="3" style="color:#374151;">${m.adres}</td></tr>` : ''}
-            </table>
-            
-            <h3 style="text-align:center;font-size:16px;margin:15px 0 10px 0;text-transform:uppercase;letter-spacing:1px;background:#1e40af;color:#fff;padding:6px;border-radius:6px;">Sağlanacak Hizmetler ve Paket Detayı</h3>
-            <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:15px;">
-                <thead><tr style="background:#f3f4f6;border-bottom:2px solid #333;"><th style="padding:6px;text-align:left;">Hizmet Kalemi</th><th style="padding:6px;text-align:left;">Açıklama / Ürün Kodu</th><th style="padding:6px;text-align:right;width:100px;">Tutar</th></tr></thead>
-                <tbody>${hzSatirlar || '<tr><td colspan="3" style="padding:10px;text-align:center;color:#999;">Seçilmiş özel hizmet kalemi bulunmamaktadır.</td></tr>'}</tbody>
-            </table>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:15px 0;padding:12px;background:#fef3c7;border:1px solid #f59e0b;border-radius:12px;text-align:center;font-size:14px;">
-                <div><span style="color:#4b5563;font-size:12px;font-weight:600;">TOPLAM HİZMET BEDELİ</span><br><span style="font-size:18px;font-weight:800;color:#1e40af;">${m.fiyat || 0} ₺</span></div>
-                <div><span style="color:#4b5563;font-size:12px;font-weight:600;">ALINAN KAPORA TUTARI</span><br><span style="font-size:18px;font-weight:800;color:#15803d;">${m.kapora || 0} ₺</span></div>
-                <div><span style="color:#4b5563;font-size:12px;font-weight:600;">ETKİNLİK GÜNÜ KALAN</span><br><span style="font-size:18px;font-weight:800;color:#b91c1c;">${m.kalan || 0} ₺</span></div>
-            </div>
-
-            <h3 style="font-size:13px;margin:20px 0 5px 0;text-transform:uppercase;color:#1e40af;border-bottom:1px solid #1e40af;padding-bottom:2px;font-weight:bold;">SÖZLEŞME ŞARTLARI VE HUKUKİ MADDELER</h3>
-            <ul style="font-size:11px;color:#222;margin:0;padding-left:18px;text-align:justify;line-height:1.45;">
-                <li style="margin-bottom:4px;"><b>Toplam Bütçenin %30'u</b> anlaşma sırasında alınır. Kalan bakiye ise program öncesinde tahsil edilir.</li>
-                <li style="margin-bottom:4px;">Anlaşma sırasında alınan kapora (ön ödeme) hiçbir şekilde <b>İADE EDİLEMEZ.</b></li>
-                <li style="margin-bottom:4px;">Yukarıda listelenmiş hizmetler dışında talep edilecek hizmetlere ek ücret talep edilir.</li>
-                <li style="margin-bottom:4px;">Malzeme ve içerikle ilgili renk ve detaylar paket çerçevesinde daha sonra karar verilebilir.</li>
-                <li style="margin-bottom:4px;">Organizasyonda kullanılan malzemelerin tahribatı, veya kırılması durumunda zarar gören ürünlerin ücretleri nakit olarak talep edilir.</li>
-                <li style="margin-bottom:4px;">Kiralanan kaftanlarda yırtık, yanık yıpranma veya herhangi bir deformasyon durumunda kaftanların satış bedeli nakit olarak tahsil edilir.</li>
-                <li style="margin-bottom:4px;">Mücbir sebepler (elektrik kesintisi, toplumsal olaylar, belediyenin kısıtlayıcı yasakları, doğal afetler vb.) Dolayısıyla organizasyonun yapılamaması, başladıktan sonra yarım kalması veya hiç başlayamaması gibi durumlarda, sözleşmenin gerekliliklerinin yerine getirilememesinden firmamız sorumlu tutulamaz.</li>
-                <li style="margin-bottom:4px;">Kiralanan kaftanlar organizasyon tarihinde teslim edilir ve organizasyon tarihinden bir gün sonra teslim alınır.</li>
-                <li style="margin-bottom:4px;">İşbu sözleşme tarafların imzasıyla yürürlüğe girecek olup ilgili maddelerin tamamının kabul edildiği taahhüt edilir.</li>
-            </ul>
-            
-            <div style="margin-top:40px;display:flex;justify-content:space-between;font-size:13px;padding:0 10px;">
-                <div style="width:250px;text-align:center;border-top:1px dashed #666;padding-top:8px;">
-                    <strong>Müşteri</strong><br><span style="font-size:11px;color:#555;">Adı / Soyadı / İmza</span><br><br><br>
-                    <span style="font-weight:600;font-size:13px;display:block;margin-top:10px;">${m.ad || ''}</span>
-                </div>
-                <div style="width:250px;text-align:center;border-top:1px dashed #666;padding-top:8px;">
-                    <strong>Sözleşmeyi Hazırlayan</strong><br><span style="font-size:11px;color:#555;">Adı / Soyadı / İmza</span><br><br><br>
-                    <span style="font-weight:600;font-size:13px;display:block;margin-top:10px;">Nazende Organizasyon</span>
-                </div>
-            </div>
-        </div>`;
-
-    const win = window.open('', '_blank');
-    win.document.write(`
-        <html>
-        <head>
-            <title>Sözleşme - ${m.ad}</title>
-            <style>
-                @media print {
-                    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-                    img { max-width: 100% !important; }
-                }
-            </style>
-        </head>
-        <body style="margin:0;padding:10px;" onload="window.print();">
-            ${content}
-        </body>
-        </html>
-    `);
-    win.document.close();
-};
-
-window.seciliGetir = () => {
-    const checked = document.querySelectorAll('.sec:checked');
-    if (checked.length !== 1) return alert('Lütfen tek bir kayıt seçin!');
-    const m = data.find(x => x._id === checked[0].value);
-    if (!m) return;
-
-    secDocID = m._id;
-
-    el('kayit_tarihi').value = m.kayit_tarihi || new Date().toISOString().split('T')[0];
-    el('ad').value        = m.ad        || '';
-    el('tc').value         = m.tc         || '';
-    el('tel').value       = m.tel       || '';
-    el('tel2').value      = m.tel2      || '';
-    el('adres').value     = m.adres     || '';
-    el('org_turu').value  = m.org_turu  || '';
-    el('mekan').value     = m.mekan     || '';
-
-    const [d, t] = (m.tarih || '').split(' ');
-    el('tarih_date').value = d || '';
-    el('tarih_saat').value = t || '';
-
-    varsayilanHizmetler.forEach((_, index) => {
-        const slug = `hz_${index}`;
-        el(`${slug}_chk`).checked = false;
-        el(`${slug}_ozellik`).value = '';
-        el(`${slug}_fiyat`).value = '';
-        el(`${slug}_tutar`).value = '';
-    });
-
-    (m.hizmetler || []).forEach(h => {
-        const idx = varsayilanHizmetler.indexOf(h.ad);
-        if (idx !== -1) {
-            const slug = `hz_${idx}`;
-            el(`${slug}_chk`).checked = true;
-            el(`${slug}_ozellik`).value = h.ozellik || '';
-            el(`${slug}_fiyat`).value = h.fiyat || '';
-            el(`${slug}_tutar`).value = h.tutar || '';
-        }
-    });
-
-    el('kapora').value = m.kapora || '';
-    ucretHesapla();
-
-    el('kayit_tarihi').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    el('kayit_tarihi').focus();
-};
-
-window.seciliSil = async () => {
-    const selected = document.querySelectorAll('.sec:checked');
-    if (selected.length === 0) return alert('Silinecek kayıt seçilmedi!');
-    if (!confirm(`${selected.length} kayıt kalıcı olarak silinecek. Emin misiniz?`)) return;
-    for (const cb of selected) await deleteDoc(doc(db, 'musteriler', cb.value));
-    await listele();
-    temizle();
-};
-
-window.toggleAll = source => document.querySelectorAll('.sec').forEach(cb => cb.checked = source.checked);
-
-window.temizle = () => {
-    document.querySelectorAll('input, select, textarea').forEach(i => {
-        if (i.type === 'checkbox') i.checked = false;
-        else if (i.id !== 'search') i.value = '';
-    });
-    varsayilanHizmetler.forEach((_, index) => {
-        const slug = `hz_${index}`;
-        el(`${slug}_chk`).checked = false;
-        el(`${slug}_ozellik`).value = '';
-        el(`${slug}_fiyat`).value = '';
-        el(`${slug}_tutar`).value = '';
-    });
-    secDocID = null;
-    
-    const bugün = new Date().toISOString().split('T')[0];
-    el('kayit_tarihi').value = bugün;
-    el('tarih_date').value = bugün;
-    ucretHesapla();
-};
-
-window.sirala = field => {
-    if (sortField === field) sortAsc = !sortAsc;
-    else { sortField = field; sortAsc = true; }
-    listele();
-};
-
-hizmetleriYükle();
-
-const bugunTarih = new Date().toISOString().split('T')[0];
-el('kayit_tarihi').value = bugunTarih;
-el('tarih_date').value = bugunTarih;
-
-listele();
-</script>
-</body>
-</html>
+                <button onclick="seciliSil()" class="flex-1 min-w-[100px] bg-red-6
